@@ -23,6 +23,15 @@
   font-display: swap;
 }
 
+/* Handwriting (bold only) */
+@font-face {
+  font-family: 'Caveat';
+  src: url('../fonts/web/caveat.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* ---------- Brooklyn Font Family ---------- */
 @font-face {
   font-family: 'Brooklyn';
@@ -7935,7 +7944,7 @@ body:has(dialog[open]) .vc { display: none; }
 /* Compact footer */
 .footer { padding: 36px 0 28px; }
 .footer__row { margin-bottom: 0; }
-.footer__signup-title { font-size: 1.35rem; margin-bottom: 12px; }
+.footer .footer__signup-title { font-family: 'Caveat', cursive; font-size: 2.9rem; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: none; margin: 0 0 14px; }
 .footer__signup-text { display: none; }
 .footer__newsletter-form { padding: 4px; }
 .footer__newsletter-form input[type="email"] { padding: 8px 14px; }
@@ -7967,3 +7976,4 @@ body:has(dialog[open]) .vc { display: none; }
   .footer__legal { justify-content: flex-end; margin-top: 10px; }
 }
 @media (max-width: 768px) { .footer__legal { justify-content: flex-end; margin-top: 14px; } }
+@media (min-width: 769px) { .footer .footer__signup-title { margin-top: -10px; } }
