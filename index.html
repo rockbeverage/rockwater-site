@@ -145,128 +145,77 @@
 
  <!-- ============ SHOP NOW (two-column, side-by-side buttons) ============ -->
  <style>
- .shop-now { padding: 64px 0 56px; background: var(--color-off-white); font-family: var(--font-body); }
- .shop-now__head { text-align: center; margin-bottom: 32px; }
- .shop-now__head h2 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(1.8rem, 3.2vw, 2.8rem); color: var(--color-dark); letter-spacing: 0.01em; }
- .shop-now__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; max-width: 1040px; margin: 0 auto; }
- .shop-now__media { position: relative; aspect-ratio: 1 / 1; overflow: visible; background: transparent; cursor: pointer; display: block; }
- .shop-now__media img,
- .shop-now__media video { width: 100%; height: 100%; object-fit: contain; object-position: center; transition: transform 0.45s ease; mix-blend-mode: darken; }
- .shop-now__media:hover img,
- .shop-now__media:hover video { transform: scale(1.05); }
- .shop-now__col { display: flex; flex-direction: column; gap: 20px; }
- .shop-now__top { display: flex; flex-direction: column; gap: 16px; }
- .shop-now__bottom { display: flex; flex-direction: column; gap: 20px; }
- @media (max-width: 900px) {
- .shop-now__grid {
- grid-template-columns: 1fr;
- grid-template-areas: "top" "media" "bottom";
- gap: 24px;
+ .buy { padding: 48px 24px; background: var(--color-off-white); font-family: var(--font-body); color: var(--color-dark); }
+ .buy__panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); max-width: 1400px; margin: 0 auto; background: #fff; border-radius: 20px; overflow: hidden; }
+ .buy__photo { position: relative; display: block; min-height: 640px; background: #cfc6ba; overflow: hidden; }
+ .buy__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+ .buy__body { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 56px clamp(28px, 5vw, 80px); }
+ .buy h2 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.3rem, 3.6vw, 3.4rem); line-height: 1.04; margin: 0; }
+ .buy__what { font-size: 1.05rem; color: var(--color-text-light); margin: 0; }
+ .buy__pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 16px; padding: 0; list-style: none; }
+ .buy__pills li { padding: 7px 14px; border-radius: 8px; background: #f1efe9; font-size: 0.92rem; }
+ .buy__opt { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 20px 22px; border: 1.5px solid var(--color-border); border-radius: 14px; cursor: pointer; transition: border-color 0.2s ease; }
+ .buy__opt:has(input:checked) { border-color: var(--color-navy); box-shadow: inset 0 0 0 1px var(--color-navy); }
+ .buy__opt:has(input:focus-visible) { outline: 2px solid var(--color-navy); outline-offset: 3px; }
+ .buy__opt input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 0; border: 2px solid #b9b3a8; border-radius: 50%; cursor: pointer; }
+ .buy__opt input:checked { border: 6px solid var(--color-navy); }
+ .buy__opt b { font-size: 1.12rem; }
+ .buy__opt small { grid-column: 2; font-size: 0.92rem; color: var(--color-text-light); }
+ .buy__price { grid-column: 3; grid-row: 1 / span 2; text-align: right; font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
+ .buy__price s { display: block; font-size: 0.95rem; font-weight: 400; color: #8b857c; }
+ .buy__price small { font-size: 0.85rem; font-weight: 400; margin-left: 2px; }
+ .buy__save { display: inline-block; margin-left: 8px; padding: 4px 10px; border-radius: 999px; background: #fdd835; font-size: 0.78rem; font-weight: 700; vertical-align: 2px; white-space: nowrap; }
+ .buy__cta { width: 100%; min-height: 58px; margin-top: 8px; border: 0; border-radius: 999px; background: var(--color-navy); color: #fff; font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: background 0.2s ease; }
+ .buy__cta:hover { background: #152f55; }
+ .buy__cta:disabled { opacity: 0.7; }
+ .buy__ship { text-align: center; font-size: 0.95rem; color: var(--color-text-light); margin: 2px 0 0; }
+ @media (max-width: 860px) {
+ .buy { padding: 24px 16px; }
+ .buy__panel { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
+ .buy__photo { min-height: 0; aspect-ratio: 1; }
+ .buy__body { padding: 32px 20px 28px; }
+ .buy__opt { padding: 18px 16px; gap: 4px 12px; }
+ .buy__price { font-size: 1.3rem; }
+ .buy__save { position: absolute; top: -13px; right: 16px; margin: 0; }
  }
- .shop-now__col { display: contents; }
- .shop-now__media { grid-area: media; }
- .shop-now__top { grid-area: top; text-align: center; }
- .shop-now__bottom { grid-area: bottom; text-align: center; }
- .shop-now__block { align-items: center; }
- .shop-now__highlights,
- .shop-now__actives-row { justify-content: center; }
- .shop-now__buttons { max-width: 420px; margin-left: auto; margin-right: auto; width: 100%; }
- }
- .shop-now__proof { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--color-text-light); letter-spacing: 0.02em; }
- .shop-now__stars { color: #ffc043; letter-spacing: 2px; font-size: 0.9rem; }
- .shop-now h3 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: 1.05; letter-spacing: 0.01em; color: var(--color-dark); margin: 0; }
-
- .shop-now__block { display: flex; flex-direction: column; gap: 10px; }
- .shop-now__label { font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--color-text-muted); }
- .shop-now__highlights { display: flex; flex-wrap: wrap; gap: 8px; }
- .shop-now__highlight-pill { display: inline-flex; align-items: center; padding: 6px 14px; border: 1px solid var(--color-border); border-radius: 999px; font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--color-dark); background: #fff; }
-
- .shop-now__actives-row { display: flex; gap: 8px; flex-wrap: wrap; }
- .shop-now__pill { display: inline-flex; align-items: center; padding: 6px 14px; border: 1px solid var(--color-border); border-radius: 999px; font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; color: var(--color-dark); background: #fff; }
-
- .shop-now__buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
- @media (max-width: 600px) { .shop-now__buttons { grid-template-columns: 1fr; } }
- .shop-now__btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 14px 18px; border-radius: 14px; font-family: var(--font-body); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.02em; text-decoration: none; transition: background 0.15s ease, transform 0.15s ease; text-align: center; position: relative; line-height: 1.2; }
- .shop-now__btn-price { font-family: var(--font-body); font-size: 0.75rem; font-weight: 400; opacity: 0.85; }
- .shop-now__btn--buy { background: var(--color-dark); color: #fff; }
- .shop-now__btn--buy:hover { background: var(--color-navy); transform: translateY(-1px); }
- .shop-now__btn--sub { background: var(--color-navy); color: #fff; }
- .shop-now__btn--sub:hover { background: var(--color-dark); transform: translateY(-1px); }
- .shop-now__badge { position: absolute; top: -9px; right: 12px; background: #fdd835; color: var(--color-dark); font-family: var(--font-body); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.04em; padding: 3px 10px; border-radius: 999px; }
  </style>
- <section class="shop-now">
- <div class="container">
- <div class="shop-now__grid fade-in">
- <a href="https://rock-1234314.myshopify.com/cart/48041430679793:1?selling_plan=5569478897" class="shop-now__media">
- <img src="images/fast/newproductshot.webp" alt="ROCK Spring Water + Electrolytes 12oz aluminum can">
- </a>
- <div class="shop-now__col">
- <div class="shop-now__top">
- <h3>Spring Water + Electrolytes</h3>
- </div>
-
- <div class="shop-now__bottom">
- <div class="shop-now__block">
- <span class="shop-now__label">Ingredients</span>
- <div class="shop-now__actives-row">
- <span class="shop-now__pill">Sodium</span>
- <span class="shop-now__pill">Potassium</span>
- <span class="shop-now__pill">Magnesium</span>
+ <section class="buy" id="buy">
+ <div class="buy__panel fade-in">
+ <a href="water.html" class="buy__photo" aria-label="Spring Water + Electrolytes"><img src="images/fast/newproductshot.webp" alt="Can of Rock spring water with electrolytes" width="1023" height="1537"></a>
+ <div class="buy__body">
+ <h2>Spring Water + Electrolytes</h2>
+ <p class="buy__what">12 pack, 12 oz cans</p>
+ <ul class="buy__pills"><li>Sodium</li><li>Potassium</li><li>Magnesium</li></ul>
+ <label class="buy__opt"><input type="radio" name="buy-plan" value="month" checked><span><b>Monthly</b><span class="buy__save">Save 30%</span></span><small>$1.98 a can</small><span class="buy__price"><s>$34.00</s>$23.80<small>/mo</small></span></label>
+ <label class="buy__opt"><input type="radio" name="buy-plan" value="once"><b>One time</b><small>$2.83 a can</small><span class="buy__price">$34.00</span></label>
+ <button type="button" class="buy__cta" id="shop-now-subscribe">Buy now, save 30%</button>
+ <p class="buy__ship" hidden></p>
  </div>
  </div>
-
- <style>
- .subcard { border: 1.5px solid var(--color-navy); border-radius: 16px; padding: 22px 22px; background: #fff; position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
- .subcard__save { position: absolute; top: -10px; right: 20px; background: #fdd835; color: var(--color-dark); font-family: var(--font-body); font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; padding: 3px 10px; border-radius: 999px; }
- .subcard__caption { display: block; font-family: var(--font-body); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-dark); margin-bottom: 10px; text-align: left; }
- .subcard__price { display: flex; align-items: baseline; gap: 8px; }
- .subcard__price-now { font-family: var(--font-body); font-size: 2rem; font-weight: 700; color: var(--color-dark); line-height: 1; letter-spacing: -0.01em; }
- .subcard__price-strike { font-family: var(--font-body); font-size: 0.95rem; color: #aaa; text-decoration: line-through; }
- .subcard__price-unit { font-family: var(--font-body); font-size: 0.85rem; color: var(--color-text-light); }
- .subcard__serving { font-family: var(--font-body); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-navy); }
- .shop-now__cta { display: block; width: 100%; max-width: 360px; margin: 14px auto 0; text-align: center; padding: 13px 20px; background: var(--color-navy); color: #fff; border: none; border-radius: 999px; font-family: var(--font-body); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; cursor: pointer; text-decoration: none; transition: background 0.15s ease, transform 0.15s ease; }
- .shop-now__cta:hover { background: var(--color-dark); transform: translateY(-1px); }
- .shop-now__cta:disabled { opacity: 0.7; pointer-events: none; }
- .shop-now__onetime { display: block; text-align: center; margin-top: 14px; font-family: var(--font-body); font-size: 0.85rem; color: var(--color-text-light); text-decoration: underline; text-underline-offset: 4px; }
- .shop-now__onetime:hover { color: var(--color-dark); }
- </style>
- <span class="subcard__caption">Subscribe &amp; Save:</span>
- <div class="subcard">
- <span class="subcard__save">Save 30%</span>
- <div class="subcard__price">
- <span class="subcard__price-now">$23.80</span>
- <span class="subcard__price-strike">$34</span>
- <span class="subcard__price-unit">/mo</span>
- </div>
- <span class="subcard__serving">$1.98 / can</span>
- </div>
- <button type="button" class="shop-now__cta" id="shop-now-subscribe">Buy Now &amp; Save 30%</button>
- <a href="https://rock-1234314.myshopify.com/cart/48041430679793:1" class="shop-now__onetime">One-time purchase $34.00</a>
  <script>
- (function() {
-   var btn = document.getElementById('shop-now-subscribe');
-   if (!btn) return;
-   btn.addEventListener('click', function() {
-     btn.disabled = true;
-     var original = btn.textContent;
-     btn.textContent = 'Loading…';
-     var q = 'mutation { cartCreate(input:{lines:[{merchandiseId:"gid://shopify/ProductVariant/48041430679793", quantity:1, sellingPlanId:"gid://shopify/SellingPlan/5569478897"}]}) { cart { checkoutUrl } userErrors { message } } }';
-     fetch('https://rock-1234314.myshopify.com/api/2025-01/graphql.json', {
-       method: 'POST',
-       headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': '03b89e7d424e00e12f09045648f5440a' },
-       body: JSON.stringify({ query: q })
-     }).then(function(r) { return r.json(); }).then(function(res) {
-       var url = res && res.data && res.data.cartCreate && res.data.cartCreate.cart && res.data.cartCreate.cart.checkoutUrl;
-       if (url) window.location.href = url;
-       else { btn.disabled = false; btn.textContent = original; alert('Something went wrong. Please try again.'); }
-     }).catch(function() { btn.disabled = false; btn.textContent = original; alert('Something went wrong. Please try again.'); });
-   });
+ (function () {
+ var btn = document.getElementById('shop-now-subscribe'), root = document.getElementById('buy');
+ function monthly() { return root.querySelector('input:checked').value === 'month'; }
+ function label() { btn.disabled = false; btn.textContent = monthly() ? 'Buy now, save 30%' : 'Buy now'; }
+ root.addEventListener('change', label);
+ addEventListener('pageshow', label);
+ document.addEventListener('DOMContentLoaded', function () {
+ var p = window.rockPresale, el = root.querySelector('.buy__ship');
+ if (p && p.on) { el.textContent = 'Preorder, ships ' + p.ship; el.hidden = false; }
+ });
+ btn.addEventListener('click', function () {
+ btn.disabled = true; btn.textContent = 'Loading';
+ var plan = monthly() ? ', sellingPlanId:"gid://shopify/SellingPlan/5569478897"' : '';
+ fetch('https://rock-1234314.myshopify.com/api/2025-01/graphql.json', {
+ method: 'POST',
+ headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': '03b89e7d424e00e12f09045648f5440a' },
+ body: JSON.stringify({ query: 'mutation { cartCreate(input:{lines:[{merchandiseId:"gid://shopify/ProductVariant/48041430679793", quantity:1' + plan + '}]}) { cart { checkoutUrl } userErrors { message } } }' })
+ }).then(function (r) { return r.json(); }).then(function (d) {
+ window.location.href = d.data.cartCreate.cart.checkoutUrl;
+ }).catch(function () { label(); alert('Something went wrong. Please try again.'); });
+ });
  })();
  </script>
- </div>
- </div>
- </div>
- </div>
  </section>
 
  <!-- ============ TRUST BAR (below hero) ============ -->
