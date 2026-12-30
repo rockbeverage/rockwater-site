@@ -755,11 +755,10 @@
  <!-- ============ FOLLOW ALONG (Instagram clips) ============ -->
  <style>
  .follow { padding: 24px 0 80px; overflow: hidden; }
- .follow__head { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 36px; }
+ .follow__head { text-align: center; margin-bottom: 32px; }
  .follow__head h2 { margin: 0; }
- .follow__ig { display: block; width: 44px; height: 44px; flex: 0 0 auto; transition: transform 0.2s ease; }
- .follow__ig svg { display: block; width: 100%; height: 100%; }
- .follow__ig:hover { transform: scale(1.06); }
+ .follow__ig { display: inline-block; padding: 10px 8px; font-family: var(--font-body); font-size: 1.05rem; color: var(--color-navy); }
+ .follow__ig:hover { text-decoration: underline; text-underline-offset: 4px; }
  .follow__wrap { position: relative; overflow: hidden; touch-action: pan-y; cursor: grab; }
  .follow__wrap.is-drag { cursor: grabbing; }
  .follow__track { display: flex; width: max-content; will-change: transform; user-select: none; -webkit-user-select: none; }
@@ -782,8 +781,7 @@
  .follow-view__close { width: 44px; height: 44px; margin-right: -10px; border: 0; background: none; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; }
  @media (max-width: 900px) {
  .follow { padding: 8px 0 64px; }
- .follow__head { margin-bottom: 24px; gap: 12px; }
- .follow__ig { width: 38px; height: 38px; }
+ .follow__head { margin-bottom: 20px; }
  .follow__tile { margin-right: 12px; }
  .follow__arrow { display: none; }
  }
@@ -791,8 +789,8 @@
  <section class="follow" id="follow">
  <div class="container">
  <div class="follow__head">
- <h2>Follow Along</h2>
- <a class="follow__ig" href="https://www.instagram.com/drinkrockwater" target="_blank" rel="noopener noreferrer" aria-label="Rock on Instagram"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="ig-a" cx=".27" cy="1.08" r="1"><stop offset="0" stop-color="#fd5"/><stop offset=".1" stop-color="#fd5"/><stop offset=".5" stop-color="#ff543e"/><stop offset="1" stop-color="#c837ab"/></radialGradient><radialGradient id="ig-b" cx="-.17" cy=".07" r="1.2"><stop offset="0" stop-color="#3771c8"/><stop offset=".13" stop-color="#3771c8"/><stop offset="1" stop-color="#60f" stop-opacity="0"/></radialGradient></defs><rect width="48" height="48" rx="11.5" fill="url(#ig-a)"/><rect width="48" height="48" rx="11.5" fill="url(#ig-b)"/><g fill="none" stroke="#fff" stroke-width="3.2"><rect x="9" y="9" width="30" height="30" rx="8.5"/><circle cx="24" cy="24" r="7"/></g><circle cx="32.6" cy="15.4" r="1.9" fill="#fff"/></svg></a>
+ <h2>Goes Where You Go</h2>
+ <a class="follow__ig" href="https://www.instagram.com/drinkrockwater" target="_blank" rel="noopener noreferrer">@drinkrockwater</a>
  </div>
  </div>
  <div class="follow__wrap">
