@@ -755,6 +755,85 @@
  </div>
  </section>
 
+ <!-- ============ FOLLOW ALONG (Instagram clips) ============ -->
+ <style>
+ .follow { padding: 24px 0 80px; overflow: hidden; }
+ .follow__head { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 36px; }
+ .follow__head h2 { margin: 0; }
+ .follow__ig { display: block; width: 44px; height: 44px; flex: 0 0 auto; transition: transform 0.2s ease; }
+ .follow__ig svg { display: block; width: 100%; height: 100%; }
+ .follow__ig:hover { transform: scale(1.06); }
+ .follow__wrap { position: relative; }
+ .follow__rail { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 48px) / 4); gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+ .follow__rail::-webkit-scrollbar { display: none; }
+ .follow__tile { position: relative; display: block; aspect-ratio: 9 / 14; border-radius: 20px; overflow: hidden; background: #dfe6ea; scroll-snap-align: start; }
+ .follow__tile img, .follow__tile video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+ .follow__tile video { opacity: 0; transition: opacity 0.25s ease; }
+ .follow__tile video.is-on { opacity: 1; }
+ .follow__tile::after { content: ''; position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(transparent, rgba(0,0,0,0.4)); }
+ .follow__tile span { position: absolute; z-index: 1; left: 16px; bottom: 14px; color: #fff; font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1.3; }
+ .follow__arrow { position: absolute; z-index: 2; top: 50%; width: 46px; height: 46px; margin-top: -23px; border: 0; border-radius: 50%; background: #fff; color: var(--color-navy); box-shadow: 0 4px 16px rgba(0,0,0,0.16); display: grid; place-items: center; cursor: pointer; transition: opacity 0.2s ease; }
+ .follow__arrow svg { width: 20px; height: 20px; }
+ .follow__arrow--l { left: -23px; }
+ .follow__arrow--r { right: -23px; }
+ .follow__arrow[disabled] { opacity: 0; pointer-events: none; }
+ @media (max-width: 900px) {
+ .follow { padding: 8px 0 64px; }
+ .follow__head { margin-bottom: 24px; gap: 12px; }
+ .follow__ig { width: 38px; height: 38px; }
+ .follow .container { padding: 0; }
+ .follow__rail { grid-auto-columns: min(62vw, 280px); gap: 12px; padding: 0 20px; scroll-padding: 0 20px; }
+ .follow__arrow { display: none; }
+ }
+ </style>
+ <section class="follow" id="follow">
+ <div class="container">
+ <div class="follow__head">
+ <h2>Follow Along</h2>
+ <a class="follow__ig" href="https://www.instagram.com/drinkrockwater" target="_blank" rel="noopener noreferrer" aria-label="Rock on Instagram"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="ig-a" cx=".27" cy="1.08" r="1"><stop offset="0" stop-color="#fd5"/><stop offset=".1" stop-color="#fd5"/><stop offset=".5" stop-color="#ff543e"/><stop offset="1" stop-color="#c837ab"/></radialGradient><radialGradient id="ig-b" cx="-.17" cy=".07" r="1.2"><stop offset="0" stop-color="#3771c8"/><stop offset=".13" stop-color="#3771c8"/><stop offset="1" stop-color="#60f" stop-opacity="0"/></radialGradient></defs><rect width="48" height="48" rx="11.5" fill="url(#ig-a)"/><rect width="48" height="48" rx="11.5" fill="url(#ig-b)"/><g fill="none" stroke="#fff" stroke-width="3.2"><rect x="9" y="9" width="30" height="30" rx="8.5"/><circle cx="24" cy="24" r="7"/></g><circle cx="32.6" cy="15.4" r="1.9" fill="#fff"/></svg></a>
+ </div>
+ <div class="follow__wrap">
+ <button type="button" class="follow__arrow follow__arrow--l" aria-label="Previous clips" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+ <div class="follow__rail">
+ <a class="follow__tile" href="https://www.instagram.com/drinkrockwater" target="_blank" rel="noopener noreferrer" aria-label="Pool days, see it on Instagram"><img src="videos/follow/pool.webp" width="480" height="746" loading="lazy" decoding="async" alt=""><video data-src="videos/follow/pool.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span>Pool days</span></a>
+ <a class="follow__tile" href="https://www.instagram.com/drinkrockwater" target="_blank" rel="noopener noreferrer" aria-label="Run club, see it on Instagram"><img src="videos/follow/flag.webp" width="480" height="746" loading="lazy" decoding="async" alt=""><video data-src="videos/follow/flag.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span>Run club</span></a>
+ <a class="follow__tile" href="https://www.instagram.com/drinkrockwater" target="_blank" rel="noopener noreferrer" aria-label="56th Street Deli, see it on Instagram"><img src="videos/follow/deli.webp" width="480" height="746" loading="lazy" decoding="async" alt=""><video data-src="videos/follow/deli.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span>56th Street Deli</span></a>
+ <a class="follow__tile" href="https://www.instagram.com/drinkrockwater" target="_blank" rel="noopener noreferrer" aria-label="Race day, see it on Instagram"><img src="videos/follow/race.webp" width="480" height="746" loading="lazy" decoding="async" alt=""><video data-src="videos/follow/race.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span>Race day</span></a>
+ <a class="follow__tile" href="https://www.instagram.com/drinkrockwater" target="_blank" rel="noopener noreferrer" aria-label="Over ice, see it on Instagram"><img src="videos/follow/pour.webp" width="480" height="746" loading="lazy" decoding="async" alt=""><video data-src="videos/follow/pour.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span>Over ice</span></a>
+ <a class="follow__tile" href="https://www.instagram.com/drinkrockwater" target="_blank" rel="noopener noreferrer" aria-label="On the go, see it on Instagram"><img src="videos/follow/street.webp" width="480" height="746" loading="lazy" decoding="async" alt=""><video data-src="videos/follow/street.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span>On the go</span></a>
+ <a class="follow__tile" href="https://www.instagram.com/drinkrockwater" target="_blank" rel="noopener noreferrer" aria-label="Tailgate, see it on Instagram"><img src="videos/follow/tailgate.webp" width="480" height="746" loading="lazy" decoding="async" alt=""><video data-src="videos/follow/tailgate.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span>Tailgate</span></a>
+ <a class="follow__tile" href="https://www.instagram.com/drinkrockwater" target="_blank" rel="noopener noreferrer" aria-label="Good company, see it on Instagram"><img src="videos/follow/smile.webp" width="480" height="746" loading="lazy" decoding="async" alt=""><video data-src="videos/follow/smile.mp4" muted loop playsinline preload="none" tabindex="-1" aria-hidden="true"></video><span>Good company</span></a>
+ </div>
+ <button type="button" class="follow__arrow follow__arrow--r" aria-label="More clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+ </div>
+ </div>
+ </section>
+ <script>
+ (function () {
+ var root = document.getElementById('follow'), rail = root.querySelector('.follow__rail');
+ var l = root.querySelector('.follow__arrow--l'), r = root.querySelector('.follow__arrow--r');
+ function ends() { l.disabled = rail.scrollLeft < 8; r.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8; }
+ function go(d) { rail.scrollBy({ left: d * rail.clientWidth, behavior: 'smooth' }); }
+ l.addEventListener('click', function () { go(-1); });
+ r.addEventListener('click', function () { go(1); });
+ rail.addEventListener('scroll', ends, { passive: true });
+ if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+ // Each clip downloads and plays only while it is on screen
+ var io = new IntersectionObserver(function (es) {
+ es.forEach(function (e) {
+ var v = e.target.querySelector('video');
+ clearTimeout(v._t);
+ if (!e.isIntersecting) { v.pause(); return; }
+ v._t = setTimeout(function () {
+ if (!v.src) { v.muted = true; v.addEventListener('playing', function () { v.classList.add('is-on'); }, { once: true }); v.src = v.dataset.src; }
+ var p = v.play(); if (p && p.catch) p.catch(function () {});
+ }, 180); // wait for a pause so fast scrolling stays smooth
+ });
+ }, { threshold: 0.2 });
+ rail.querySelectorAll('.follow__tile').forEach(function (t) { io.observe(t); });
+ })();
+ </script>
+
  <!-- ============ FAQ ACCORDION (before footer) ============ -->
  <style>
  .faq-section { padding: 80px 0; }
