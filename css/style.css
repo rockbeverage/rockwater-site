@@ -448,9 +448,7 @@ p {
 }
 
 .header--scrolled {
-  background-color: rgba(250, 248, 243, 0.97);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background-color: var(--color-off-white);
 }
 
 .header--transparent {
@@ -459,7 +457,7 @@ p {
 }
 
 .header--transparent.header--scrolled {
-  background-color: rgba(250, 248, 243, 0.97);
+  background-color: var(--color-off-white);
   border-bottom-color: var(--color-border);
 }
 
@@ -7964,3 +7962,7 @@ body {
     font-size: var(--text-2xl);
   }
 }
+
+/* Moving strips rest while off screen (class set in main.js) */
+.is-offscreen .marquee__track,
+.is-offscreen .filmstrip__track { animation-play-state: paused; }

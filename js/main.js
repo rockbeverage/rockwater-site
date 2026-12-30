@@ -947,3 +947,17 @@ document.addEventListener('DOMContentLoaded', function () {
     initAll();
   }
 })();
+
+/* ========== Smooth scrolling: rest videos and moving strips while off screen ========== */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var el = e.target;
+      if (el.tagName !== 'VIDEO') { el.classList.toggle('is-offscreen', !e.isIntersecting); return; }
+      if (!e.isIntersecting) { el.pause(); return; }
+      var p = el.play(); if (p && p.catch) p.catch(function () {});
+    });
+  }, { rootMargin: '200px 0px' });
+  document.querySelectorAll('video[autoplay][loop][muted], .marquee, .filmstrip').forEach(function (el) { io.observe(el); });
+});
