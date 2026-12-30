@@ -775,7 +775,7 @@ document.addEventListener('DOMContentLoaded', function () {
     +       '<input type="email" name="email" class="community-modal__input" placeholder="Your email" aria-label="Email address" autocomplete="email" required>'
     +       '<button type="submit" class="community-modal__submit">Get my 10% off</button>'
     +     '</form>'
-    +     '<p class="community-modal__small">We email your code. Good on a one-time order of still water. By signing up you agree to get emails from Rock. <a href="/privacy.html">Privacy</a></p>'
+    +     '<p class="community-modal__small">By signing up you agree to get emails from Rock. <a href="/privacy.html">Privacy</a></p>'
     +     '<button type="button" class="community-modal__decline" data-close>No thanks</button>'
     +   '</div>'
     + '</div>';
