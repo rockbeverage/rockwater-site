@@ -34,7 +34,7 @@
 
   function init() {
     var css = '.vc{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:560px;margin:0 auto;background:#faf8f3;color:#231f20;' +
-      "font-family:'Brooklyn','Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.45;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);" +
+      "font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.45;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);" +
       'padding:14px 14px 14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-sizing:border-box}.vc[hidden]{display:none}' +
       '.vc p{margin:0;flex:1 1 220px}.vc a{color:inherit;text-decoration:underline}.vc__b{display:flex;gap:8px;flex:0 0 auto;margin-left:auto}' +
       '.vc button{font:inherit;font-weight:500;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer;border:1px solid #1b4174;min-height:40px}' +
