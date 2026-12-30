@@ -21,7 +21,7 @@
     document.head.appendChild(s);
 
     var page = location.pathname.split('/').pop().replace('.html', '');
-    if (['shop', 'product', 'product-12oz', 'product-16oz'].indexOf(page) !== -1) {
+    if (['water', 'product', 'product-12oz', 'product-16oz'].indexOf(page) !== -1) {
       window.klaviyo.push(['track', 'Viewed Product', {
         ProductName: 'Spring Water + Electrolytes',
         ProductID: '9552967631089',
@@ -33,6 +33,8 @@
     }
   })();
 
+  // Shared with the popup and footer forms further down this file
+  window.klaviyoIdentify = klaviyoIdentify;
   function klaviyoIdentify(email) {
     try { window.klaviyo.push(['identify', { email: email }]); } catch (err) {}
   }
@@ -45,6 +47,7 @@
   // shows in checkout, on the order and in the confirmation email.
   // =========================
   var PRESALE = { on: true, ship: 'January 2027' };
+  window.rockPresale = PRESALE;
   var WATER_GID = 'gid://shopify/ProductVariant/48041430679793';
   var PRESALE_ACK_KEY = 'rock_presale_ack';
   var presaleAck = false;
@@ -749,7 +752,8 @@ document.addEventListener('DOMContentLoaded', function () {
 document.addEventListener('DOMContentLoaded', function () {
   var DISMISSED_KEY = 'rockwater_community_modal_dismissed';
   // Don't re-show if already dismissed or subscribed
-  if (localStorage.getItem(DISMISSED_KEY) === 'true') return;
+  var forced = /[?&]offer=1/.test(window.location.search);
+  if (localStorage.getItem(DISMISSED_KEY) === 'true' && !forced) return;
 
   // Skip on checkout-like pages and retailer-only pages
   var path = (window.location.pathname || '').toLowerCase();
@@ -765,12 +769,13 @@ document.addEventListener('DOMContentLoaded', function () {
     +   '<button class="community-modal__close" type="button" aria-label="Close" data-close>&times;</button>'
     +   '<div class="community-modal__image" aria-hidden="true"></div>'
     +   '<div class="community-modal__body">'
-    +     '<h2 class="community-modal__title" id="community-modal-title">Join the Community</h2>'
-    +     '<p class="community-modal__copy">Be first to know about new releases, retailer launches, and stories from the source.</p>'
+    +     '<h2 class="community-modal__title" id="community-modal-title">10% off</h2>'
+    +     '<p class="community-modal__sub">Your first order</p>'
     +     '<form class="community-modal__form" method="POST">'
-    +       '<input type="email" name="email" class="community-modal__input" placeholder="Your email" aria-label="Email address" required>'
-    +       '<button type="submit" class="community-modal__submit">Stay in Touch</button>'
+    +       '<input type="email" name="email" class="community-modal__input" placeholder="Your email" aria-label="Email address" autocomplete="email" required>'
+    +       '<button type="submit" class="community-modal__submit">Get my 10% off</button>'
     +     '</form>'
+    +     '<p class="community-modal__small">We email your code. Good on a one-time order of still water. By signing up you agree to get emails from Rock. <a href="/privacy.html">Privacy</a></p>'
     +     '<button type="button" class="community-modal__decline" data-close>No thanks</button>'
     +   '</div>'
     + '</div>';
@@ -842,9 +847,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }).then(function (r) {
       if (r.ok || r.status === 202) {
         klaviyoIdentify(email);
-        submitBtn.textContent = 'Thanks!';
         try { localStorage.setItem(DISMISSED_KEY, 'true'); } catch (err) {}
-        setTimeout(dismiss, 1200);
+        modal.querySelector('.community-modal__title').textContent = 'Thank you';
+        modal.querySelector('.community-modal__sub').textContent = 'Check your email for your code';
+        form.remove();
+        modal.querySelector('.community-modal__small').remove();
+        modal.querySelector('.community-modal__decline').textContent = 'Keep shopping';
       } else {
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
@@ -859,12 +867,16 @@ document.addEventListener('DOMContentLoaded', function () {
   var isTouch = window.matchMedia('(hover: none)').matches || 'ontouchstart' in window;
   var triggered = false;
   function trigger() {
-    if (triggered) return;
+    if (triggered || modal.classList.contains('community-modal--open')) return;
+    // Never cover the cart, a product view or the presale notice
+    if (document.querySelector('.cart-drawer--open, .presale-notice, dialog[open]')) { setTimeout(trigger, 5000); return; }
     triggered = true;
     open();
   }
 
-  if (isTouch) {
+  if (forced) {
+    trigger();
+  } else if (isTouch) {
     setTimeout(trigger, 15000);
   } else {
     // Exit intent: mouse leaves through the top of the viewport
