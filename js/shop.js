@@ -106,7 +106,7 @@
     $('view-photos').innerHTML = [it.img].concat(it.photos).map(function (p, i) { return '<img src="images/fast/' + p + '" alt="' + (i ? it.name + ', worn' : it.name) + '">'; }).join('');
     $('view-name').textContent = it.name; $('view-meta').textContent = it.meta; $('view-price').textContent = money(it.price);
     var b = $('view-add'); b.dataset.add = key; b.disabled = !!it.out; b.textContent = it.out ? 'Sold out' : 'Add to cart';
-    view.showModal(); view.focus(); document.body.style.overflow = 'hidden'; $('view-photos').scrollLeft = 0;
+    view.showModal(); view.focus(); document.body.style.overflow = 'hidden'; strip.scrollLeft = 0; $('view-dots').innerHTML = strip.innerHTML.replace(/<img[^>]*>/g, '<i></i>'); mark(0);
   }
   view.addEventListener('close', function () { document.body.style.overflow = ''; });
   view.addEventListener('click', function (e) { if (e.target === view || e.target.closest('.view__close')) view.close(); });
@@ -118,11 +118,21 @@
     else if (t.dataset.view) show(t.dataset.view);
     else setQty(t.dataset.set, +t.dataset.n);
   });
-  // Tap a photo to see the next one
-  $('view-photos').addEventListener('click', function (e) {
-    var next = e.target.nextElementSibling || this.firstElementChild;
-    if (e.target !== this) this.scrollTo({ left: next.offsetLeft - this.offsetLeft, behavior: 'smooth' });
+  // One photo at a time: swipe, arrows, arrow keys or a tap on the photo
+  var strip = $('view-photos'), at = 0;
+  function mark(i) { at = i; [].forEach.call($('view-dots').children, function (d, n) { d.className = n === i ? 'is-on' : ''; }); }
+  function step(n) {
+    var len = strip.children.length; if (len < 2) return;
+    mark((at + n + len) % len);
+    strip.scrollTo({ left: at * strip.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+  var settle;
+  strip.addEventListener('scroll', function () { clearTimeout(settle); settle = setTimeout(function () { if (strip.clientWidth) mark(Math.round(strip.scrollLeft / strip.clientWidth)); }, 120); }, { passive: true });
+  view.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-step]');
+    if (b) step(+b.dataset.step); else if (e.target.parentNode === strip) step(1);
   });
+  view.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } });
   $('header-cart-btn').addEventListener('click', openCart);
   ['shop-cart-close', 'shop-cart-continue', 'shop-cart-overlay'].forEach(function (id) { $(id).addEventListener('click', closeCart); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeCart(); });
