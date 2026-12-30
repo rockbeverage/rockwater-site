@@ -61,3 +61,33 @@
   .view__photos img { aspect-ratio: auto; }
   .view__photos:has(img + img) { cursor: pointer; }
 }
+
+/* Compact footer, so the products stay the focus */
+.footer { padding: 36px 0 28px; }
+.footer__row { margin-bottom: 0; }
+.footer__signup-title { font-size: 1.35rem; margin-bottom: 12px; }
+.footer__signup-text { display: none; }
+.footer__newsletter-form { padding: 4px; }
+.footer__newsletter-form input[type="email"] { padding: 8px 14px; }
+.footer__newsletter-form button { padding: 10px 18px; font-size: .6rem; }
+@media (min-width: 769px) {
+  .footer__row { gap: 48px; }
+  .footer__signup { flex: 0 1 320px; min-width: 260px; }
+  .footer__columns { grid-template-columns: auto auto auto; gap: 40px; }
+  .footer__heading { font-size: 1.1rem; margin-bottom: 8px; }
+  .footer__links { gap: 0; }
+  .footer__links a { font-size: 12px; line-height: 24px; white-space: nowrap; }
+  .footer__columns > div:nth-child(2) .footer__links { display: grid; grid-template-columns: auto auto; column-gap: 28px; }
+}
+@media (max-width: 768px) {
+  .footer { padding: 24px 0 16px; }
+  .footer__signup { padding-bottom: 20px; }
+  .footer__heading { font-size: 1.05rem; padding: 12px 0; }
+}
+@media (min-width: 769px) and (max-width: 900px) {
+  .footer__row { gap: 28px; }
+  .footer__signup { min-width: 230px; }
+  .footer__columns { gap: 22px; }
+  .footer__columns > div:nth-child(2) .footer__links { column-gap: 16px; }
+}
+@media (max-width: 768px) { .footer__signup { max-width: none; } }
