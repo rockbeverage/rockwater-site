@@ -7944,7 +7944,7 @@ body:has(dialog[open]) .vc { display: none; }
 /* Compact footer */
 .footer { padding: 36px 0 28px; }
 .footer__row { margin-bottom: 0; }
-.footer .footer__signup-title { font-family: 'Caveat', cursive; font-size: 2.9rem; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: none; margin: 0 0 14px; }
+.footer .footer__signup-title { font-family: 'Caveat', cursive; font-size: 2.95rem; font-weight: 700; line-height: 1; letter-spacing: 0; text-transform: none; margin: 0 0 16px 3px; }
 .footer__signup-text { display: none; }
 .footer__newsletter-form { padding: 4px; }
 .footer__newsletter-form input[type="email"] { padding: 8px 14px; }
@@ -7972,8 +7972,12 @@ body:has(dialog[open]) .vc { display: none; }
 .footer .footer__legal a { font-family: var(--font-body); font-size: 10px; line-height: 24px; color: rgba(255, 255, 255, 0.5); text-decoration: none; white-space: nowrap; }
 .footer .footer__legal a:hover { color: #fff; }
 @media (min-width: 769px) {
-  .footer { padding-bottom: 14px; }
-  .footer__legal { justify-content: flex-end; margin-top: 10px; }
+  .footer { padding: 44px 0 14px; }
+  .footer .footer__signup-title { margin: -3px 0 20px 3px; }
+  .footer__legal { justify-content: flex-end; margin-top: 28px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
 }
 @media (max-width: 768px) { .footer__legal { justify-content: flex-end; margin-top: 14px; } }
-@media (min-width: 769px) { .footer .footer__signup-title { margin-top: -10px; } }
+/* Email box: clear field, solid white button */
+.footer .footer__newsletter-form { height: 48px; padding: 4px; }
+.footer .footer__newsletter-form input[type="email"] { height: 100%; padding: 0 12px 0 20px; }
+.footer .footer__newsletter-form button { height: 100%; padding: 0 20px; background: #fff; color: var(--color-navy); }
