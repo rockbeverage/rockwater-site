@@ -158,6 +158,7 @@ button { font: inherit; color: inherit; }
 
 /* Plan card (one grouped card, rows inside) */
 .plan-wrap { position: relative; padding-top: 30px; }
+.plan-wrap.only-still { padding-top: 0; }
 .note { position: absolute; top: -2px; right: 6px; display: flex; align-items: flex-end; gap: 2px; font-size: 1.45rem; transform: rotate(-3deg); pointer-events: none; }
 .note svg { width: 34px; height: 30px; color: var(--navy); margin-bottom: -14px; }
 .plan { border: 1px solid var(--line); border-radius: 20px; background: var(--white); overflow: hidden; box-shadow: 0 1px 2px rgba(35,31,32,.04), 0 10px 30px rgba(27,65,116,.06); }
@@ -500,8 +501,8 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
   </div>
 </header>
 <div class="ribbon" aria-hidden="true"><div class="ribbon__track">
-  <span>4 cases <b>$1.50 a can</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>4 cases <b>$1.50 a can</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>4 cases <b>$1.50 a can</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>4 cases <b>$1.50 a can</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span>
-  <span>4 cases <b>$1.50 a can</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>4 cases <b>$1.50 a can</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>4 cases <b>$1.50 a can</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>4 cases <b>$1.50 a can</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span>
+  <span>24-pack case <b>$36</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>24-pack case <b>$36</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>24-pack case <b>$36</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>24-pack case <b>$36</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span>
+  <span>24-pack case <b>$36</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>24-pack case <b>$36</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>24-pack case <b>$36</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span><span>24-pack case <b>$36</b></span><span>Free monthly delivery</span><span>Skip or pause anytime</span><span>Wholesale pricing</span>
 </div></div>
 
 <main id="top">
@@ -512,7 +513,7 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
         <button type="button" class="gal__arrow gal__arrow--l" id="gal-prev" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
         <button type="button" class="gal__arrow gal__arrow--r" id="gal-next" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
         <div class="gal__dots" id="gal-dots"><button type="button" aria-label="Photo 1" aria-current="true"></button><button type="button" aria-label="Photo 2"></button><button type="button" aria-label="Photo 3"></button><button type="button" aria-label="Photo 4"></button><button type="button" aria-label="Photo 5"></button><button type="button" aria-label="Photo 6"></button><button type="button" aria-label="Video"></button></div>
-        <div class="sticker" id="st-still" aria-hidden="true"><small>as low as</small><b>$1.50</b><span>a can</span></div>
+        <div class="sticker" id="st-still" aria-hidden="true"><small>24-pack</small><b>$36</b><span>a case</span></div>
         <div class="sticker off" id="st-spark" aria-hidden="true"><small>pre-order</small><b>NEW</b><span>sparkling</span></div>
       </div>
 
@@ -528,34 +529,28 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
 
 
         <div class="plan-wrap only-still">
-          <div class="note hand" aria-hidden="true">best price per can<svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4c14 0 26 6 28 24"/><path d="M25 22l7 7 5-9"/></svg></div>
           <div class="plan" role="radiogroup" aria-label="Choose your order">
             <div class="plan__head"><h2><span class="only-retail" id="plan-retail">Subscription</span><span class="only-office" id="plan-office">Subscription</span></h2><span class="pill">Free delivery</span></div>
-            <button type="button" class="row row--best" role="radio" aria-checked="true" data-q="4">
-              <span class="row__dot"></span>
-              <span class="row__main">
-                <span class="row__flag">Best value</span>
-                <span class="row__name">4 cases <i>· 48 cans</i></span>
-                <span class="row__meta">$1.50/can · <span class="save">Save $6.72</span></span>
-                <span class="row__perks" id="perk">Free monthly delivery</span>
-              </span>
-              <span class="row__price"><b>$72.00</b><s>$78.72</s></span>
-            </button>
-            <button type="button" class="row" role="radio" aria-checked="false" data-q="2">
-              <span class="row__dot"></span>
-              <span class="row__main"><span class="row__name">2 cases <i>· 24 cans</i></span><span class="row__meta">$1.60/can · <span class="save">Save $0.96</span></span></span>
-              <span class="row__price"><b>$38.40</b></span>
-            </button>
             <button type="button" class="row" role="radio" aria-checked="false" data-q="1">
               <span class="row__dot"></span>
-              <span class="row__main"><span class="row__name">1 case <i>· 12 cans</i></span><span class="row__meta">$1.64/can</span></span>
-              <span class="row__price"><b>$19.68</b></span>
+              <span class="row__main"><span class="row__name">1 case <i>· 24 cans</i></span><span class="row__meta">24-pack · $1.50/can</span></span>
+              <span class="row__price"><b>$36.00</b></span>
+            </button>
+            <button type="button" class="row" role="radio" aria-checked="true" data-q="2">
+              <span class="row__dot"></span>
+              <span class="row__main"><span class="row__name">2 cases <i>· 48 cans</i></span><span class="row__meta">24-packs · $1.50/can</span></span>
+              <span class="row__price"><b>$72.00</b></span>
+            </button>
+            <button type="button" class="row" role="radio" aria-checked="false" data-q="4">
+              <span class="row__dot"></span>
+              <span class="row__main"><span class="row__name">4 cases <i>· 96 cans</i></span><span class="row__meta">24-packs · $1.50/can</span></span>
+              <span class="row__price"><b>$144.00</b></span>
             </button>
             <div class="more" id="more">
-              <div class="more__txt"><b>Need more?</b><span id="more-sub">5+ cases, still $1.50/can</span></div>
+              <div class="more__txt"><b>Other amount</b><span id="more-sub">$36 a case</span></div>
               <div class="step">
                 <button type="button" id="dec" aria-label="One less case">−</button>
-                <output id="qty" aria-live="polite">4</output>
+                <output id="qty" aria-live="polite">2</output>
                 <button type="button" id="inc" aria-label="One more case">+</button>
               </div>
             </div>
@@ -568,7 +563,7 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
             <div class="plan__head"><h2>Preorder</h2></div>
             <div class="pre">
               <div class="pre__row">
-                <div class="pre__txt"><b id="sp-name">10 cases · 120 cans</b><span>$1.50/can · same price as still</span></div>
+                <div class="pre__txt"><b id="sp-name">10 cases · 120 cans</b><span>12-packs · $1.50/can</span></div>
                 <div class="step">
                   <button type="button" id="sdec" aria-label="One less case">−</button>
                   <output id="sqty" aria-live="polite">10</output>
@@ -585,24 +580,9 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
           </div>
         </div>
 
-        <div class="ladder only-still" aria-live="polite">
-          <div class="ladder__track"><div class="ladder__fill" id="fill"></div></div>
-          <div class="ladder__stops" id="stops">
-            <span data-at="1"><b>$1.64</b>1 case</span>
-            <span data-at="2"><b>$1.60</b>2 cases</span>
-            <span data-at="4"><b>$1.50</b>4+ cases</span>
-          </div>
-          <p class="ladder__msg" id="ladder-msg">You are at the lowest price per can.</p>
-        </div>
-
         <div class="seg only-still" role="group" aria-label="Purchase type">
           <button type="button" id="mode-sub" aria-pressed="true"><b>Monthly delivery</b><span>Skip or pause anytime</span></button>
           <button type="button" id="mode-one" aria-pressed="false"><b>One-time order</b><span>Order once</span></button>
-        </div>
-
-        <div class="saved only-still" id="saved">
-          <svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16l6 6L24 8"/></svg>
-          <div><div class="hand" id="saved-big">You save $6.72</div><p id="saved-sub">every month. That is <span class="mark">$80.64 a year</span> back in your pocket.</p></div>
         </div>
 
         <div class="sum">
@@ -659,7 +639,7 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
         </div>
         <div class="team__out">
           <p class="label">Suggested monthly order</p>
-          <div class="team__big" id="t-cases">4<small>cases</small></div>
+          <div class="team__big" id="t-cases">2<small>cases</small></div>
           <div class="crates" id="t-crates" aria-hidden="true"></div>
           <p class="team__line" id="t-line">48 cans for <b>$72.00</b> a month</p>
           <div class="pp"><span class="hand pp__note" id="t-note">only $1.50 a can</span></div>
@@ -733,8 +713,8 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
     <div class="wrap">
       <div class="center-head"><h2 class="sec__title">FAQ</h2></div>
       <div class="faq">
-        <details><summary>How does the pricing work?</summary><p>The more cases you order, the less you pay per can. 1 case is $1.64 a can, 2 cases is $1.60, and 4 or more cases is $1.50.</p></details>
-        <details><summary>Is there a minimum order?</summary><p>No. You can order as little as 1 case.</p></details>
+        <details><summary>How does the pricing work?</summary><p>Every case is a 24-pack for $36. That is $1.50 a can, no matter how many cases you order.</p></details>
+        <details><summary>Is there a minimum order?</summary><p>No. You can order as little as one 24-pack case.</p></details>
         <details><summary>Can I change or skip a month?</summary><p>Yes. Skip a month, change how many cases, pause, or cancel anytime from your account.</p></details>
         <details class="only-office"><summary>Do you deliver to offices?</summary><p>Yes. Cases ship free to your office address. Skip any month the team is out.</p></details>
         <details><summary>When will my order arrive?</summary><p>Your first delivery arrives 3 to 5 business days after your order confirms. Delivery is always free.</p></details>
@@ -753,7 +733,7 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
 
 <a href="sms:+14802532829?&amp;body=Hi%20Brett%2C%20question%20about%20our%20ROCK%20order%3A%20" class="textbtn js-text" id="textbtn" aria-label="Text Brett"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L3 21l1.5-5A8.5 8.5 0 1 1 21 12Z"/></svg><span>Text us</span></a>
 <div class="dock" id="dock" aria-hidden="true">
-  <div class="dock__info"><b id="d-main">4 cases · 48 cans</b><span id="d-sub">$72.00/mo · $1.50 a can</span></div>
+  <div class="dock__info"><b id="d-main">2 cases · 48 cans</b><span id="d-sub">$72.00/mo · $1.50 a can</span></div>
   <button type="button" class="cta" id="d-cta" tabindex="-1">Check out</button>
 </div>
 
@@ -788,20 +768,14 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
 <script>
 (function () {
   document.documentElement.classList.add('js');
-  var BASE = 19.68, CANS = 12;
-  var state = { q: 4, sub: true, spark: false, sq: 10 };
+  // 24-packs only for now. The tiered 12-pack version is in git at a0ca29b.
+  var CASE = 36, CANS = 24, SPARK_CANS = 12;
+  var state = { q: 2, sub: true, spark: false, sq: 10 };
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return '$' + n.toFixed(2); };
 
-  // Tiered pricing: 1 case $19.68, 2 cases $38.40, 4+ cases $18.00 each ($1.50/can)
-  function price(q) {
-    if (q === 1) return 19.68;
-    if (q === 2) return 38.40;
-    if (q === 3) return 3 * 19.20;
-    return q * 18.00;
-  }
+  function price(q) { return q * CASE; }
   function perCan(q) { return price(q) / (q * CANS); }
-  function saving(q) { return q * BASE - price(q); }
 
   // count-up animation for prices
   var tweens = {};
@@ -819,31 +793,16 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
   function bump(el) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 
   function render() {
-    var q = state.q, p = price(q), s = saving(q), cans = q * CANS;
+    var q = state.q, p = price(q), cans = q * CANS;
     document.querySelectorAll('.row').forEach(function (r) { r.setAttribute('aria-checked', String(+r.dataset.q === q)); });
-    $('more').classList.toggle('on', q > 4);
+    var preset = q === 1 || q === 2 || q === 4;
+    $('more').classList.toggle('on', !preset);
     $('qty').textContent = q;
-    $('more-sub').textContent = q > 4 ? q + ' cases · ' + cans + ' cans · ' + money(p) : '5+ cases, still $1.50/can';
-
-    var pos = q >= 4 ? 100 : q >= 2 ? 50 : 0;
-    $('fill').style.width = pos + '%';
-    $('stops').querySelectorAll('span').forEach(function (sp) { sp.classList.toggle('on', q >= +sp.dataset.at); });
-    $('ladder-msg').innerHTML = q >= 4 ? 'You are at the <b>lowest price per can</b>.'
-      : 'Add <b>' + (4 - q) + ' more case' + (4 - q > 1 ? 's' : '') + '</b> and pay <b>$1.50 a can</b>.';
-
-    var saved = $('saved');
-    saved.hidden = s < .01;
-    if (s >= .01) {
-      $('saved-big').textContent = 'You save ' + money(s);
-      $('saved-sub').innerHTML = state.sub
-        ? 'every month. That is <span class="mark on">' + money(s * 12) + ' a year</span> back in your pocket.'
-        : 'on this order compared to buying single cases.';
-      bump(saved);
-    }
+    $('dec').disabled = q <= 1;
+    $('more-sub').textContent = preset ? '$36 a case' : q + ' cases · ' + cans + ' cans · ' + money(p);
 
     $('plan-retail').textContent = state.sub ? 'Subscription' : 'One-Time Order';
     $('plan-office').textContent = state.sub ? 'Subscription' : 'One-Time Order';
-    $('perk').textContent = state.sub ? 'Free monthly delivery' : 'Free delivery';
     $('t-label').textContent = state.sub ? 'Monthly total' : 'Order total';
     $('t-cans').textContent = cans + ' cans · ' + money(perCan(q)) + ' a can';
     tween($('t-val'), p);
@@ -855,9 +814,9 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
       var sq = state.sq, sp = sq * 18;
       $('sqty').textContent = sq;
       $('sdec').disabled = sq <= 10;
-      $('sp-name').textContent = sq + ' cases · ' + sq * CANS + ' cans';
+      $('sp-name').textContent = sq + ' cases · ' + sq * SPARK_CANS + ' cans';
       $('t-label').textContent = 'Pre-order total';
-      $('t-cans').textContent = sq * CANS + ' cans · $1.50 a can';
+      $('t-cans').textContent = sq * SPARK_CANS + ' cans · $1.50 a can';
       tween($('t-val'), sp);
       $('t-per').textContent = '';
       $('cta-txt').textContent = 'Order sparkling';
@@ -882,17 +841,16 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
   }
 
   // office planner: rate = cans per person per week, about 4.33 weeks a month
-  var rate = 1, suggest = 4;
+  var rate = 1, suggest = 2;
   function team() {
     var el = $('people'), p = +el.value, cans = Math.round(p * rate * 4.33);
     el.style.setProperty('--p', ((p - el.min) / (el.max - el.min) * 100) + '%');
     $('people-out').textContent = p;
     var q = Math.max(1, Math.ceil(cans / CANS));
-    if (q === 3) q = 4; // 4 cases costs less per can than 3
     suggest = q;
     $('t-cases').innerHTML = q + '<small>' + (q > 1 ? 'cases' : 'case') + ' a month</small>';
     var show = Math.min(q, 12), crates = '';
-    for (var c = 0; c < show; c++) crates += '<i style="animation-delay:' + (c * 25) + 'ms">12</i>';
+    for (var c = 0; c < show; c++) crates += '<i style="animation-delay:' + (c * 25) + 'ms">' + CANS + '</i>';
     if (q > show) crates += '<i class="more">+' + (q - show) + ' more</i>';
     $('t-crates').innerHTML = crates;
     $('t-line').innerHTML = (q * CANS) + ' cans for <b>' + money(price(q)) + '</b>' + (state.sub ? ' a month' : '');
@@ -902,8 +860,8 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
   document.querySelectorAll('.row').forEach(function (r) {
     r.addEventListener('click', function () { state.q = +r.dataset.q; render(); });
   });
-  $('inc').addEventListener('click', function () { state.q = Math.max(5, state.q + 1); render(); });
-  $('dec').addEventListener('click', function () { state.q = state.q > 5 ? state.q - 1 : 4; render(); });
+  $('inc').addEventListener('click', function () { state.q += 1; render(); });
+  $('dec').addEventListener('click', function () { state.q = Math.max(1, state.q - 1); render(); });
   $('shelf').addEventListener('input', calc);
   $('people').addEventListener('input', team);
   document.querySelectorAll('.chips button').forEach(function (b) {
@@ -941,8 +899,8 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
     var t = $('toast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(tt); tt = setTimeout(function () { t.classList.remove('show'); }, 2600);
   }
-  // Shopify variants: 1 case, 2-case price, 4+ case price, sparkling preorder
-  var V = { one: '67190867591409', two: '67221330657521', four: '67221331083505', spark: '67221331443953' };
+  // Shopify variants: still 24-pack case, sparkling preorder
+  var V = { still: '48450887123185', spark: '67221331443953' };
   var PLAN = '5670240497'; // Seal: WHOLESALE SUBSCRIPTION, monthly
   function setField(name, value) {
     var f = $('buy'), el = f.querySelector('[name="' + name + '"]');
@@ -955,7 +913,7 @@ a, button, summary, input, label { -webkit-tap-highlight-color: transparent; tou
     if (state.spark) { id = V.spark; qty = state.sq; note = 'Sparkling preorder'; }
     else {
       qty = state.q;
-      id = qty === 1 ? V.one : qty === 2 ? V.two : V.four;
+      id = V.still;
       if (state.sub) plan = PLAN;
     }
     $('buy-id').value = id; $('buy-qty').value = qty;
