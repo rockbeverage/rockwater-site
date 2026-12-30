@@ -160,7 +160,7 @@
  .buy__price { margin: 0; color: var(--color-dark); text-align: right; font-size: 2.1rem; font-weight: 700; line-height: 1; white-space: nowrap; }
  .buy__price s { display: block; margin-bottom: 6px; font-size: 1rem; font-weight: 400; color: #736d64; }
  .buy__price small { font-size: 0.9rem; font-weight: 400; margin-left: 2px; }
- .buy__get { display: grid; gap: 11px; margin: 20px 0; padding: 20px 0 0; border-top: 1px solid var(--color-border); list-style: none; }
+ .buy__get { display: grid; gap: 11px; margin: 20px 0 22px; padding: 20px 0 0; border-top: 1px solid var(--color-border); list-style: none; }
  .buy__get li { position: relative; padding-left: 30px; font-size: 1rem; line-height: 1.35; }
  .buy__get li::before { content: ""; position: absolute; left: 4px; top: 0.2em; width: 6px; height: 12px; border: solid var(--color-navy); border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
  .buy__once { align-self: center; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--color-text-light); font-family: var(--font-body); font-size: 0.92rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
@@ -168,7 +168,6 @@
  .buy__cta { width: 100%; min-height: 58px; margin-top: 0; border: 0; border-radius: 999px; background: var(--color-navy); color: #fff; font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: background 0.2s ease; }
  .buy__cta:hover { background: #152f55; }
  .buy__cta:disabled { opacity: 0.7; }
- .buy__ship { text-align: center; font-size: 0.92rem; color: var(--color-text-light); margin: 12px 0 0; }
  @media (max-width: 860px) {
  .buy { padding: 24px 16px; }
  .buy__panel { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
@@ -189,9 +188,8 @@
  <div class="buy__top"><h3>Monthly<span class="buy__save">Save 30%</span></h3><p class="buy__price"><s>$34.00</s>$23.80<small>/mo</small></p></div>
  <ul class="buy__get"><li>12 cans at your door every month</li><li>$1.98 a can</li><li>$10.20 off every box</li><li>Cancel or pause anytime</li></ul>
  <button type="button" class="buy__cta" id="shop-now-subscribe" data-label="Start monthly">Start monthly</button>
- <p class="buy__ship" hidden></p>
  </div>
- <button type="button" class="buy__once shop-now__onetime" data-label="Or buy one 12 pack for $34.00">Or buy one 12 pack for $34.00</button>
+ <button type="button" class="buy__once shop-now__onetime" data-label="Or buy one time">Or buy one time</button>
  </div>
  </div>
  <script>
@@ -199,10 +197,6 @@
  var root = document.getElementById('buy'), btns = root.querySelectorAll('button[data-label]');
  function label() { btns.forEach(function (b) { b.disabled = false; b.textContent = b.dataset.label; }); }
  addEventListener('pageshow', label);
- document.addEventListener('DOMContentLoaded', function () {
- var p = window.rockPresale, el = root.querySelector('.buy__ship');
- if (p && p.on) { el.textContent = 'Preorder, ships ' + p.ship; el.hidden = false; }
- });
  btns.forEach(function (btn) { btn.addEventListener('click', function () {
  btns.forEach(function (b) { b.disabled = true; }); btn.textContent = 'Loading';
  var plan = btn.id === 'shop-now-subscribe' ? ', sellingPlanId:"gid://shopify/SellingPlan/5569478897"' : '';
