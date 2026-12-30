@@ -152,31 +152,30 @@
  .buy__body { display: flex; flex-direction: column; justify-content: center; gap: 12px; padding: 56px clamp(28px, 5vw, 80px); }
  .buy h2 { font-family: var(--font-heading); font-weight: 400; font-size: clamp(2.3rem, 3.6vw, 3.4rem); line-height: 1.04; margin: 0; }
  .buy__what { font-size: 1.15rem; font-weight: 700; color: var(--color-navy); margin: 0; }
- .buy__pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 16px; padding: 0; list-style: none; }
- .buy__pills li { padding: 7px 14px; border-radius: 8px; background: #f1efe9; font-size: 0.92rem; }
- .buy__opt { position: relative; display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 4px 14px; padding: 20px 22px; border: 1.5px solid var(--color-border); border-radius: 14px; cursor: pointer; transition: border-color 0.2s ease; }
- .buy__opt:has(input:checked) { border-color: var(--color-navy); box-shadow: inset 0 0 0 1px var(--color-navy); }
- .buy__opt:has(input:focus-visible) { outline: 2px solid var(--color-navy); outline-offset: 3px; }
- .buy__opt input { appearance: none; -webkit-appearance: none; width: 22px; height: 22px; margin: 0; border: 2px solid #b9b3a8; border-radius: 50%; cursor: pointer; }
- .buy__opt input:checked { border: 6px solid var(--color-navy); }
- .buy__opt b { font-size: 1.12rem; }
- .buy__opt small { grid-column: 2; font-size: 0.92rem; color: var(--color-text-light); }
- .buy__price { grid-column: 3; grid-row: 1 / span 2; text-align: right; font-size: 1.7rem; font-weight: 700; line-height: 1.1; }
- .buy__price s { display: block; font-size: 0.95rem; font-weight: 400; color: #8b857c; }
- .buy__price small { font-size: 0.85rem; font-weight: 400; margin-left: 2px; }
- .buy__save { display: inline-block; margin-left: 8px; padding: 4px 10px; border-radius: 999px; background: #fdd835; font-size: 0.78rem; font-weight: 700; vertical-align: 2px; white-space: nowrap; }
- .buy__cta { width: 100%; min-height: 58px; margin-top: 8px; border: 0; border-radius: 999px; background: var(--color-navy); color: #fff; font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: background 0.2s ease; }
+ .buy__min { margin: -4px 0 14px; font-size: 1rem; color: var(--color-text-light); }
+ .buy__plan { padding: 26px; border: 2px solid var(--color-navy); border-radius: 18px; }
+ .buy__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+ .buy h3 { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 0; font-family: var(--font-body); font-size: 1.35rem; font-weight: 700; line-height: 1.1; }
+ .buy__save { order: -1; padding: 5px 11px; border-radius: 999px; background: #fdd835; font-size: 0.78rem; font-weight: 700; }
+ .buy__price { margin: 0; color: var(--color-dark); text-align: right; font-size: 2.1rem; font-weight: 700; line-height: 1; white-space: nowrap; }
+ .buy__price s { display: block; margin-bottom: 6px; font-size: 1rem; font-weight: 400; color: #736d64; }
+ .buy__price small { font-size: 0.9rem; font-weight: 400; margin-left: 2px; }
+ .buy__get { display: grid; gap: 11px; margin: 20px 0; padding: 20px 0 0; border-top: 1px solid var(--color-border); list-style: none; }
+ .buy__get li { position: relative; padding-left: 30px; font-size: 1rem; line-height: 1.35; }
+ .buy__get li::before { content: ""; position: absolute; left: 4px; top: 0.2em; width: 6px; height: 12px; border: solid var(--color-navy); border-width: 0 2.5px 2.5px 0; rotate: 45deg; }
+ .buy__once { align-self: center; min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--color-text-light); font-family: var(--font-body); font-size: 0.92rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+ .buy__once:hover { color: var(--color-dark); }
+ .buy__cta { width: 100%; min-height: 58px; margin-top: 0; border: 0; border-radius: 999px; background: var(--color-navy); color: #fff; font-family: var(--font-body); font-size: 1.05rem; font-weight: 700; cursor: pointer; transition: background 0.2s ease; }
  .buy__cta:hover { background: #152f55; }
  .buy__cta:disabled { opacity: 0.7; }
- .buy__ship { text-align: center; font-size: 0.95rem; color: var(--color-text-light); margin: 2px 0 0; }
+ .buy__ship { text-align: center; font-size: 0.92rem; color: var(--color-text-light); margin: 12px 0 0; }
  @media (max-width: 860px) {
  .buy { padding: 24px 16px; }
  .buy__panel { grid-template-columns: minmax(0, 1fr); border-radius: 16px; }
  .buy__photo { min-height: 0; aspect-ratio: 1; }
  .buy__body { padding: 32px 20px 28px; }
- .buy__opt { padding: 18px 16px; gap: 4px 12px; }
- .buy__price { font-size: 1.3rem; }
- .buy__save { position: absolute; top: -13px; right: 16px; margin: 0; }
+ .buy__plan { padding: 20px 16px; }
+ .buy__price { font-size: 1.7rem; }
  }
  </style>
  <section class="buy" id="buy">
@@ -185,27 +184,28 @@
  <div class="buy__body">
  <h2>Spring Water + Electrolytes</h2>
  <p class="buy__what">12 pack, 12 oz cans</p>
- <ul class="buy__pills"><li>Sodium</li><li>Potassium</li><li>Magnesium</li></ul>
- <label class="buy__opt"><input type="radio" name="buy-plan" value="month" checked><span><b>Monthly</b><span class="buy__save">Save 30%</span></span><small>$1.98 a can</small><span class="buy__price"><s>$34.00</s>$23.80<small>/mo</small></span></label>
- <label class="buy__opt"><input type="radio" name="buy-plan" value="once"><b>One time</b><small>$2.83 a can</small><span class="buy__price">$34.00</span></label>
- <button type="button" class="buy__cta" id="shop-now-subscribe">Buy now, save 30%</button>
+ <p class="buy__min">Sodium, potassium and magnesium</p>
+ <div class="buy__plan">
+ <div class="buy__top"><h3>Monthly<span class="buy__save">Save 30%</span></h3><p class="buy__price"><s>$34.00</s>$23.80<small>/mo</small></p></div>
+ <ul class="buy__get"><li>12 cans at your door every month</li><li>$1.98 a can</li><li>$10.20 off every box</li><li>Cancel or pause anytime</li></ul>
+ <button type="button" class="buy__cta" id="shop-now-subscribe" data-label="Start monthly">Start monthly</button>
  <p class="buy__ship" hidden></p>
+ </div>
+ <button type="button" class="buy__once shop-now__onetime" data-label="Or buy one 12 pack for $34.00">Or buy one 12 pack for $34.00</button>
  </div>
  </div>
  <script>
  (function () {
- var btn = document.getElementById('shop-now-subscribe'), root = document.getElementById('buy');
- function monthly() { return root.querySelector('input:checked').value === 'month'; }
- function label() { btn.disabled = false; btn.textContent = monthly() ? 'Buy now, save 30%' : 'Buy now'; }
- root.addEventListener('change', label);
+ var root = document.getElementById('buy'), btns = root.querySelectorAll('button[data-label]');
+ function label() { btns.forEach(function (b) { b.disabled = false; b.textContent = b.dataset.label; }); }
  addEventListener('pageshow', label);
  document.addEventListener('DOMContentLoaded', function () {
  var p = window.rockPresale, el = root.querySelector('.buy__ship');
  if (p && p.on) { el.textContent = 'Preorder, ships ' + p.ship; el.hidden = false; }
  });
- btn.addEventListener('click', function () {
- btn.disabled = true; btn.textContent = 'Loading';
- var plan = monthly() ? ', sellingPlanId:"gid://shopify/SellingPlan/5569478897"' : '';
+ btns.forEach(function (btn) { btn.addEventListener('click', function () {
+ btns.forEach(function (b) { b.disabled = true; }); btn.textContent = 'Loading';
+ var plan = btn.id === 'shop-now-subscribe' ? ', sellingPlanId:"gid://shopify/SellingPlan/5569478897"' : '';
  fetch('https://rock-1234314.myshopify.com/api/2025-01/graphql.json', {
  method: 'POST',
  headers: { 'Content-Type': 'application/json', 'X-Shopify-Storefront-Access-Token': '03b89e7d424e00e12f09045648f5440a' },
@@ -213,7 +213,7 @@
  }).then(function (r) { return r.json(); }).then(function (d) {
  window.location.href = d.data.cartCreate.cart.checkoutUrl;
  }).catch(function () { label(); alert('Something went wrong. Please try again.'); });
- });
+ }); });
  })();
  </script>
  </section>
