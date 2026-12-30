@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Still Spring Water, 12 Pack | Rock Water</title>
   <meta name="description" content="Shop ROCK Water. Premium spring water with electrolytes in an infinitely recyclable aluminum can. 12 Pack - $34.00.">
-  <link rel="icon" type="image/svg+xml" href="images/waveicon.svg">
+  <link rel="icon" type="image/svg+xml" href="images/rock-r.svg"><link rel="icon" type="image/png" sizes="96x96" href="images/rock-r-96.png"><link rel="apple-touch-icon" href="images/rock-r-180.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -159,6 +159,14 @@
         <div class="shop-simple__top">
           <span class="shop-simple__brand">Premium Daily Hydration</span>
           <h1 class="shop-simple__title">Spring Water + Electrolytes</h1>
+          <p class="pack-line"><b>12 pack</b><span>12 oz cans</span></p>
+          <style>
+            .pack-line { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; font-family: var(--font-body); font-size: 17px; font-weight: 700; line-height: 1; }
+            .pack-line > * { padding: 11px 16px; border-radius: 999px; border: 1.5px solid var(--color-navy); color: var(--color-navy); font-weight: 700; }
+            .pack-line b { background: var(--color-navy); color: #fff; }
+            #sticky-buy-bar { transition: opacity .2s ease, visibility .2s; }
+            #sticky-buy-bar.is-away { opacity: 0; visibility: hidden; }
+          </style>
           <div class="shop-simple__price" id="shop-price" style="font-family: var(--font-body); font-size: 22px; font-weight: 700; color: #1a1a1a; margin: 4px 0 0; letter-spacing: -0.01em;">$23.80</div>
         </div>
 
@@ -1819,6 +1827,16 @@
     (function() {
       var bar = document.getElementById('sticky-buy-bar');
       if (!bar) return;
+
+      // Step aside while the options or the main buy button are on screen
+      if ('IntersectionObserver' in window) {
+        var seen = new Set();
+        var io = new IntersectionObserver(function(es) {
+          es.forEach(function(e) { e.isIntersecting ? seen.add(e.target) : seen.delete(e.target); });
+          bar.classList.toggle('is-away', seen.size > 0);
+        });
+        ['purchase-frequency', 'buy-btn'].forEach(function(id) { var el = document.getElementById(id); if (el) io.observe(el); });
+      }
 
       document.getElementById('sticky-buy-btn').addEventListener('click', function() {
         var r = window._rock;

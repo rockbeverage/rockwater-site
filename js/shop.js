@@ -5,9 +5,9 @@
   var TOKEN = '03b89e7d424e00e12f09045648f5440a';
   var GID = 'gid://shopify/ProductVariant/';
   var ITEMS = {
-    water: { id: GID + '48041430679793', qty: 'qty12pack', name: 'Still Spring Water', meta: '12 pack', price: 34, img: 'tile-can.webp' },
-    hat: { id: GID + '48133051318513', qty: 'hatQty', name: 'The Rock Hat', meta: 'Navy, one size', price: 55, img: 'tile-hat.webp', photos: ['shop-hat-beach.webp', 'shop-hat-golf.webp'] },
-    cap: { id: GID + '48167020331249', qty: 'saunacapQty', name: 'Sauna Cap', meta: 'Gray, one size', price: 40, img: 'tile-cap.webp', photos: [] }
+    water: { id: GID + '48041430679793', qty: 'qty12pack', name: 'Spring Water', meta: '12 pack', price: 34, img: 'tile-can.webp' },
+    hat: { id: GID + '48133051318513', qty: 'hatQty', name: 'Hat', meta: 'Navy', price: 55, img: 'tile-hat.webp', photos: ['shop-hat-beach.webp', 'shop-hat-golf.webp'] },
+    cap: { id: GID + '48167020331249', qty: 'saunacapQty', name: 'Sauna Cap', meta: 'Gray', price: 40, img: 'tile-cap.webp', photos: ['shop-cap-tub.webp', 'shop-cap-sauna.webp', 'shop-cap-group.webp'] }
   };
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return '$' + n.toFixed(2); };
@@ -139,8 +139,7 @@
       if (!v) return;
       var key = v.id === ITEMS.hat.id ? 'hat' : 'cap', card = document.querySelector('[data-item="' + key + '"]');
       ITEMS[key].price = +v.price.amount; ITEMS[key].out = !v.availableForSale;
-      card.querySelector('.tile__price').textContent = money(ITEMS[key].price);
-      if (ITEMS[key].out) { var b = card.querySelector('[data-add]'); b.disabled = true; b.textContent = 'Sold out'; }
+      card.querySelector('.tile__price').textContent = ITEMS[key].out ? 'Sold out' : money(ITEMS[key].price).replace('.00', '');
     });
     render();
   }).catch(function () {});

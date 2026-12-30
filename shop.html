@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shop Rock Water, Hats and Sauna Caps</title>
   <meta name="description" content="Shop Rock: still spring water with electrolytes in 12 oz cans, the Rock hat and the sauna cap.">
-  <link rel="icon" type="image/svg+xml" href="images/waveicon.svg">
+  <link rel="icon" type="image/svg+xml" href="images/rock-r.svg"><link rel="icon" type="image/png" sizes="96x96" href="images/rock-r-96.png"><link rel="apple-touch-icon" href="images/rock-r-180.png">
   <link rel="preload" as="image" href="images/fast/tile-can.webp">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/shop.css">
   <!-- ============ Analytics & Tracking ============ -->
@@ -69,40 +71,42 @@
   </nav>
 
   <main class="shop">
-    <h1 class="shop__title">Shop</h1>
-
+    <h1 class="shop__title">Shop Rock</h1>
     <div class="shop__grid">
       <article class="tile">
-        <a class="tile__media" href="water.html" aria-label="Still Spring Water">
-          <img src="images/fast/tile-can.webp" alt="Can of Rock still spring water" width="1000" height="1000">
+        <a class="tile__media" href="water.html" tabindex="-1" aria-hidden="true">
+          <img src="images/fast/tile-can.webp" alt="Can of Rock spring water" width="1000" height="1000">
           <img class="tile__alt" src="images/fast/shop-can-surfer.webp" alt="" loading="lazy" width="1000" height="1250">
         </a>
-        <h2 class="tile__name"><a href="water.html">Still Spring Water</a></h2>
-        <p class="tile__meta">12 pack, 12 oz cans</p>
-        <p class="tile__meta" data-presale hidden></p>
-        <p class="tile__price">$34.00 <span>or $23.80 subscribed</span></p>
-        <a class="tile__btn" href="water.html">Shop water</a>
+        <a class="tile__text" href="water.html">
+          <h2 class="tile__name">Spring Water</h2>
+          <p class="tile__meta">12 pack, 12 oz cans</p>
+          <p class="tile__price">From $23.80</p>
+        </a>
       </article>
 
-      <article class="tile" data-item="hat">
-        <button class="tile__media" type="button" data-view="hat" aria-label="View the Rock Hat">
+      <article class="tile" data-item="hat" data-view="hat">
+        <button class="tile__media" type="button" data-view="hat" aria-label="View Hat">
           <img src="images/fast/tile-hat.webp" alt="Navy Rock hat" width="1000" height="1000">
           <img class="tile__alt" src="images/fast/shop-hat-beach.webp" alt="" loading="lazy" width="1000" height="1250">
         </button>
-        <h2 class="tile__name">The Rock Hat</h2>
-        <p class="tile__meta">Navy, one size</p>
-        <p class="tile__price">$55.00</p>
-        <button class="tile__btn" type="button" data-add="hat">Add to cart</button>
+        <div class="tile__text">
+          <h2 class="tile__name">Hat</h2>
+          <p class="tile__meta">Navy</p>
+          <p class="tile__price">$55</p>
+        </div>
       </article>
 
-      <article class="tile" data-item="cap">
-        <button class="tile__media" type="button" data-view="cap" aria-label="View the Sauna Cap">
+      <article class="tile" data-item="cap" data-view="cap">
+        <button class="tile__media" type="button" data-view="cap" aria-label="View Sauna Cap">
           <img src="images/fast/tile-cap.webp" alt="Gray Rock sauna cap" width="1000" height="1000">
+          <img class="tile__alt" src="images/fast/shop-cap-tub.webp" alt="" loading="lazy" width="1000" height="1250">
         </button>
-        <h2 class="tile__name">Sauna Cap</h2>
-        <p class="tile__meta">Gray, one size</p>
-        <p class="tile__price">$40.00</p>
-        <button class="tile__btn" type="button" data-add="cap">Add to cart</button>
+        <div class="tile__text">
+          <h2 class="tile__name">Sauna Cap</h2>
+          <p class="tile__meta">Gray</p>
+          <p class="tile__price">$40</p>
+        </div>
       </article>
     </div>
 
