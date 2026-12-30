@@ -7,7 +7,7 @@
   var ITEMS = {
     water: { id: GID + '48041430679793', qty: 'qty12pack', name: 'Spring Water', meta: '12 pack', price: 34, img: 'tile-can.webp' },
     hat: { id: GID + '48133051318513', qty: 'hatQty', name: 'Hat', meta: 'Navy', price: 55, img: 'tile-hat.webp', photos: ['shop-hat-beach.webp', 'shop-hat-golf.webp'] },
-    cap: { id: GID + '48167020331249', qty: 'saunacapQty', name: 'Sauna Cap', meta: 'Gray', price: 40, img: 'tile-cap.webp', photos: ['shop-cap-tub.webp', 'shop-cap-sauna.webp', 'shop-cap-group.webp'] }
+    cap: { id: GID + '48167020331249', qty: 'saunacapQty', name: 'Sauna Cap', meta: 'Gray', price: 40, img: 'tile-cap.webp', photos: ['shop-cap-tub.webp', 'shop-cap-sauna.webp'] }
   };
   var $ = function (id) { return document.getElementById(id); };
   var money = function (n) { return '$' + n.toFixed(2); };
