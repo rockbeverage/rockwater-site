@@ -35,7 +35,7 @@
 /* ---------- Brooklyn Font Family ---------- */
 @font-face {
   font-family: 'Brooklyn';
-  src: url('../fonts/Brooklyn Normal 1.otf') format('opentype');
+  src: url('../fonts/web/brooklyn-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -51,7 +51,7 @@
 
 @font-face {
   font-family: 'Brooklyn';
-  src: url('../fonts/Brooklyn SemiBold.otf') format('opentype');
+  src: url('../fonts/web/brooklyn-600.woff2') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -67,7 +67,7 @@
 
 @font-face {
   font-family: 'Brooklyn';
-  src: url('../fonts/Brooklyn Bold 1.otf') format('opentype');
+  src: url('../fonts/web/brooklyn-700.woff2') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -100,7 +100,7 @@
 /* ---------- Flapjack Font ---------- */
 @font-face {
   font-family: 'Flapjack';
-  src: url('../fonts/TAYFlapjack.otf') format('opentype');
+  src: url('../fonts/web/flapjack.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;

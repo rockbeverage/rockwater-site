@@ -1,8 +1,8 @@
 // Background music: one song, starts by itself, header icon turns it off (slash = off).
 // Browsers block sound until the visitor taps or clicks once, so it starts then if it has to.
 (function () {
-  var src = document.currentScript.src.replace(/js\/music\.js.*$/, 'audio/dawn-surf.m4a');
-  var audio = new Audio(), btn, fade, waiting = false, OFF = 'rock-music-off', AT = 'rock-music-at';
+  var src = document.currentScript.src.replace(/js\/music\.js.*$/, 'audio/dawn-surf-s.m4a');
+  var audio = new Audio(), began = 0, btn, fade, waiting = false, OFF = 'rock-music-off', AT = 'rock-music-at';
   audio.preload = 'none'; audio.loop = true;
 
   function get(s, k) { try { return s.getItem(k); } catch (e) { return null; } }
@@ -27,7 +27,7 @@
     var p = audio.play();
     (p || Promise.resolve()).then(function () {
       if (isOff()) { audio.pause(); return; }
-      stopWaiting();
+      stopWaiting(); began = Date.now();
       fade = setInterval(function () { audio.volume = Math.min(1, audio.volume + 0.05); if (audio.volume >= 1) clearInterval(fade); }, 80);
     }).catch(function () { draw(); wait(); });
   }
@@ -48,6 +48,8 @@
       else { set(localStorage, OFF, '1'); stopWaiting(); clearInterval(fade); audio.pause(); save(); }
     });
     ['play', 'pause'].forEach(function (n) { audio.addEventListener(n, draw); });
+    // Safari can pause sound it let start on its own: listen for the first tap again.
+    audio.addEventListener('pause', function () { if (!isOff() && !document.hidden && Date.now() - began < 5000) wait(); });
     audio.addEventListener('timeupdate', save);
     window.addEventListener('pagehide', save);
     // Quiet when the visitor leaves the tab, back when they return.
