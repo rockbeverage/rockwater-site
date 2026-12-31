@@ -973,8 +973,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }, { rootMargin: '200px 0px' });
   document.querySelectorAll('video[autoplay][loop][muted], .marquee, .filmstrip').forEach(function (el) { io.observe(el); });
 });
-// Background music, loaded after the page is ready.
+// Background music, loaded as soon as the page is built.
 (function (src) {
   function add() { var s = document.createElement('script'); s.src = src.replace('main.js', 'music.js'); document.body.appendChild(s); }
-  if (document.readyState === 'complete') add(); else window.addEventListener('load', add);
+  if (document.readyState !== 'loading') add(); else document.addEventListener('DOMContentLoaded', add);
 })(document.currentScript.src);
