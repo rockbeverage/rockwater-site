@@ -33,17 +33,17 @@
   }
 
   function init() {
-    var css = '.vc{position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:560px;margin:0 auto;background:#faf8f3;color:#231f20;' +
-      "font-family:'Brooklyn','Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.45;border-radius:14px;box-shadow:0 10px 40px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);" +
-      'padding:14px 14px 14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;box-sizing:border-box}.vc[hidden]{display:none}' +
-      '.vc p{margin:0;flex:1 1 220px}.vc a{color:inherit;text-decoration:underline}.vc__b{display:flex;gap:8px;flex:0 0 auto;margin-left:auto}' +
-      '.vc button{font:inherit;font-weight:500;font-size:14px;padding:9px 18px;border-radius:999px;cursor:pointer;border:1px solid #1b4174;min-height:40px}' +
+    var css = '.vc{position:fixed;left:16px;bottom:16px;z-index:2147483000;width:212px;background:#faf8f3;color:#231f20;' +
+      "font-family:'Brooklyn','Helvetica Neue',Arial,sans-serif;font-size:11.5px;line-height:1.4;border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.16),0 0 0 1px rgba(0,0,0,.06);" +
+      'padding:10px 12px;box-sizing:border-box}.vc[hidden]{display:none}' +
+      '.vc p{margin:0 0 8px;font-size:11.5px;line-height:1.4;letter-spacing:0;white-space:nowrap}.vc a{color:inherit;text-decoration:underline}.vc__b{display:flex;gap:6px}' +
+      '.vc button{font:inherit;font-weight:500;font-size:11.5px;flex:1;padding:0 8px;border-radius:999px;cursor:pointer;border:1px solid #1b4174;min-height:30px}' +
       '.vc__no{background:transparent;color:#1b4174}.vc__ok{background:#1b4174;color:#fff}' +
-      '@media (max-width:480px){.vc{bottom:calc(12px + env(safe-area-inset-bottom));left:12px;right:12px}.vc__b{width:100%}.vc__b button{flex:1}}';
+      '@media (max-width:480px){.vc{bottom:calc(12px + env(safe-area-inset-bottom));left:12px}}';
     var s = document.createElement('style'); s.textContent = css; document.head.appendChild(s);
     var b = document.createElement('div'); b.className = 'vc'; b.id = 'vc'; b.hidden = true;
     b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Cookie consent');
-    b.innerHTML = '<p>We use cookies to see how our site is used. <a href="/' + 'privacy.html#cookies">Privacy Policy</a></p>' +
+    b.innerHTML = '<p>We use cookies. <a href="/' + 'privacy.html#cookies">Privacy Policy</a></p>' +
       '<div class="vc__b"><button type="button" class="vc__no">Decline</button><button type="button" class="vc__ok">Accept</button></div>';
     document.body.appendChild(b);
     function set(v) {

@@ -973,3 +973,8 @@ document.addEventListener('DOMContentLoaded', function () {
   }, { rootMargin: '200px 0px' });
   document.querySelectorAll('video[autoplay][loop][muted], .marquee, .filmstrip').forEach(function (el) { io.observe(el); });
 });
+// Background music, loaded after the page is ready.
+(function (src) {
+  function add() { var s = document.createElement('script'); s.src = src.replace('main.js', 'music.js'); document.body.appendChild(s); }
+  if (document.readyState === 'complete') add(); else window.addEventListener('load', add);
+})(document.currentScript.src);
